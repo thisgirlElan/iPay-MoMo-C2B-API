@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $inv = "iPay" . substr(md5(uniqid(rand(), true)), 0, 7);
 
     $live = "0"; // Set to "1" on prod
-    $vid = "demo"; // Your vendor ID
+    $vid = ""; // Your vendor ID
     $cbk = "your_server_url/testScript2/payment_callback.php"; // Your callback URL
     $p1 = "";
     $p2 = "";
@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         );
 
         $dataToHash = implode('', $stkFields);
-        $apikey = 'demoCHANGED'; // Change to your API KEY on prod
+        $apikey = ''; // Change to your API KEY on prod
         $newHash = hash_hmac('sha256', $dataToHash, $hashkey);
         $stkFields['hash'] = $newHash;
         echo "Generated Hash: " . $newHash . "<br>";
